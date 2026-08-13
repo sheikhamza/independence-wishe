@@ -484,6 +484,96 @@
             .hero-portrait{width:82px;height:108px;bottom:9%}
             .hero-portrait-label{display:none}
         }
+    
+        /* HERO FROM VERSION 2 */
+        .gold-gradient-bg{
+            background:linear-gradient(135deg,#D4AF37 0%,#F5E096 50%,#AA7C11 100%);
+        }
+        .pattern-overlay{
+            background-image:radial-gradient(rgba(212,175,55,.12) 1px,transparent 1px);
+            background-size:24px 24px;
+        }
+        .section-divider-star{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:10px;
+            color:#D4AF37;
+            font-size:10px;
+            letter-spacing:2px;
+            text-transform:uppercase;
+        }
+        .section-divider-star::before,
+        .section-divider-star::after{
+            content:'';
+            height:1px;
+            width:40px;
+            background:linear-gradient(90deg,transparent,rgba(212,175,55,.5),transparent);
+        }
+        .pulse-tap{animation:pulseTap 2s infinite;}
+        @keyframes pulseTap{
+            0%{transform:translateY(0)}
+            50%{transform:translateY(-6px)}
+            100%{transform:translateY(0)}
+        }
+
+    
+        /* TOP HEADER — MATCHES THE GREEN REFERENCE UI */
+        .reference-header{
+            position:absolute;
+            top:0;
+            left:0;
+            right:0;
+            z-index:100;
+            height:60px;
+            padding:0 18px;
+            padding-top:env(safe-area-inset-top);
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            background:#022c1b;
+            border-bottom:1px solid rgba(215,177,91,.22);
+            box-shadow:0 2px 16px rgba(0,0,0,.12);
+        }
+        .reference-logo{
+            display:flex;
+            align-items:center;
+            gap:8px;
+            color:#d7b15b;
+            text-decoration:none;
+            font:700 21px "Cinzel",serif;
+            letter-spacing:.01em;
+        }
+        .reference-logo i{
+            font-size:13px;
+            color:#d7b15b;
+        }
+        .reference-music{
+            height:34px;
+            padding:0 13px;
+            border:1px solid rgba(215,177,91,.55);
+            border-radius:999px;
+            background:#063b25;
+            color:#d7b15b;
+            display:flex;
+            align-items:center;
+            gap:7px;
+            font:700 10px "Plus Jakarta Sans",sans-serif;
+            letter-spacing:.08em;
+            cursor:pointer;
+            transition:.2s ease;
+        }
+        .reference-music i{font-size:10px}
+        .reference-music:hover{
+            background:#d7b15b;
+            color:#052b1b;
+        }
+        @media(max-width:420px){
+            .reference-header{height:58px;padding-left:15px;padding-right:13px}
+            .reference-logo{font-size:18px;gap:7px}
+            .reference-music{height:32px;padding:0 11px;font-size:9px}
+        }
+
     </style>
 </head>
 
@@ -491,57 +581,77 @@
 
     <!-- AUDIO -->
     <audio id="bgAudio" loop preload="auto">
-        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=cinematic-documentary-115669.mp3" type="audio/mpeg">
+        <source src="./song.mp3" type="audio/mpeg">
     </audio>
 
-    <!-- HERO: EXACTLY ONE SCREEN -->
-    <section class="hero" id="hero">
+    <!-- REFERENCE-STYLE TOP HEADER -->
+    <header class="reference-header">
+        <a href="https://instagram.com/zaroinvite" target="_blank" class="reference-logo">
+            <i class="fa-solid fa-moon"></i>
+            <span>ZaroInvite</span>
+        </a>
 
-        <header class="hero-header">
-            <a href="https://instagram.com/zaroinvite" target="_blank" class="hero-logo">
-                Zaro<span class="gold-text">Invite</span>
-            </a>
+        <button id="musicToggleBtn" onclick="toggleMusic()" class="reference-music">
+            <span>MUSIC <b id="musicStatusText">ON</b></span>
+            <i id="musicIcon" class="fa-solid fa-pause"></i>
+        </button>
+    </header>
 
-            <button id="musicToggleBtn" onclick="toggleMusic()" class="music-pill">
-                <i id="musicIcon" class="fa-solid fa-pause"></i>
-                <span>Music <b id="musicStatusText">On</b></span>
-            </button>
-        </header>
+    <!-- ================= SECTION 1: HERO TOP BANNER (EXACT SCREEN HEIGHT 100VH) ================= -->
+    <section class="h-screen relative flex flex-col justify-between items-center text-center px-4 pt-16 pb-6 bg-green-900 pattern-overlay border-b-2 border-gold/30 overflow-hidden">
+        
+        <!-- Background Decorative Images -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none">
+            <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1200&q=80" alt="Background Flag" class="w-full h-full object-cover">
+        </div>
 
-        <img
-            class="hero-flag"
-            src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Pakistan_Flag.jpg"
-            alt="Pakistan flag">
-
-        <img
-            class="hero-portrait"
-            src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Jinnah_portrait.jpg"
-            alt="Quaid-e-Azam Muhammad Ali Jinnah">
-
-        <span class="hero-portrait-label">Quaid-e-Azam</span>
-
-        <div class="hero-content">
-            <div class="hero-mini">✦ &nbsp; Happy &nbsp; ✦</div>
-
-            <h1 class="hero-title">Independence Day</h1>
-
-            <div class="hero-pak">Pakistan</div>
-
-            <div class="hero-date">
-                <span></span>
-                14TH AUGUST
-                <span></span>
+        <!-- Stars & Title Header -->
+        <div class="space-y-1.5 z-10 max-w-xl mx-auto pt-4">
+            <div class="section-divider-star">
+                <i class="fa-solid fa-star text-[12px]"></i>
+                <span class="text-[20px]">Happy</span>
+                <i class="fa-solid fa-star text-[12px]"></i>
             </div>
+            
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black font-serif uppercase tracking-tight text-white leading-tight">
+                INDEPENDENCE DAY
+                <br>
+                PAKISTAN
+            </h1>
 
-            <p class="hero-copy">
-                Freedom is our identity,<br>
-                Pakistan is our pride.
+            <div class="flex items-center justify-center gap-2 py-0.5">
+                <div class="h-[1px] w-8 bg-gold/50"></div>
+                <span class="lg:text-[20px] text-xs text-gold tracking-[0.25em] font-serif uppercase">14TH AUGUST</span>
+                <div class="h-[1px] w-8 bg-gold/50"></div>
+            </div>
+        </div>
+
+        <!-- Center Visual Crescent Icon Container -->
+        <div class="relative my-auto z-10 w-full max-w-xs h-40 sm:h-52 flex items-center justify-center">
+            <div class="absolute w-48 h-48 rounded-full bg-emerald-500/20 blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex items-center justify-center">
+                <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full border border-gold/40 p-2 bg-green-800/80 backdrop-blur-md shadow-2xl flex items-center justify-center">
+                    <div class="text-center">
+                        <i class="fa-solid fa-moon text-4xl sm:text-5xl text-white transform -rotate-12 mb-1"></i>
+                        <i class="fa-solid fa-star text-lg sm:text-xl text-white block -mt-12 ml-7"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Freedom Quote & Tap To Open -->
+        <div class="space-y-3 z-10 max-w-md mx-auto pb-2">
+            <p class="text-slate-200 text-xs sm:text-sm font-serif italic tracking-wide">
+                Freedom is our identity, Pakistan is our pride.
             </p>
 
-            <a href="#welcome-section" class="open-btn">
-                Tap to open
-                <i class="fa-solid fa-chevron-down"></i>
-                <i class="fa-solid fa-chevron-down -mt-1 opacity-50"></i>
+            <a href="#welcome-section" class="inline-block pulse-tap pt-1 text-gold group">
+                <span class="block text-[10px] font-bold tracking-[0.2em] uppercase mb-0.5 group-hover:text-gold-light">TAP TO OPEN</span>
+                <div class="flex flex-col items-center gap-0.5 text-gold/80">
+                    <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                    <i class="fa-solid fa-chevron-down text-[10px] -mt-1.5 opacity-60"></i>
+                </div>
             </a>
         </div>
     </section>
@@ -551,7 +661,7 @@
     <section id="welcome-section" class="cream-section px-5 py-16 md:py-24">
         <div class="mx-auto max-w-2xl text-center">
 
-            <div class="section-kicker">✦ &nbsp; Welcome &nbsp; ✦</div>
+            <div class="section-kicker"> Welcome </div>
 
             <h2 class="mt-3 font-script text-6xl text-pak-800">Welcome</h2>
             <p class="mt-[-5px] text-[9px] font-bold tracking-[.28em] text-pak-700">TO OUR BELOVED COUNTRY</p>
@@ -583,7 +693,7 @@
                 Saib Khan
             </h2>
 
-            <div class="my-7 section-kicker !text-gold">✦ &nbsp; With Best Wishes From &nbsp; ✦</div>
+            <div class="my-7 section-kicker !text-gold"> With Best Wishes From </div>
 
             <h3 id="senderNameDisplay" class="font-script text-6xl gold-text">
                 Hamza Sheikh
@@ -602,7 +712,7 @@
         <div class="mx-auto max-w-5xl">
 
             <div class="text-center">
-                <div class="section-kicker">✦ &nbsp; The Founder &nbsp; ✦</div>
+                <div class="section-kicker">The Founder</div>
                 <h2 class="mt-3 font-display text-3xl font-bold text-pak-900 md:text-5xl">Quaid-e-Azam</h2>
                 <p class="mx-auto mt-3 max-w-xl text-xs leading-6 text-slate-500">
                     A small tribute to the man whose vision shaped the nation.
@@ -612,7 +722,7 @@
             <div class="mt-8 grid gap-4 md:grid-cols-3">
 
                 <article class="jinnah-card md:col-span-2">
-                    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Jinnah_portrait.jpg" alt="Muhammad Ali Jinnah portrait">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQykLZJYOEb3LjJhzWohHpupvgqh45Y-lLccjNG4VkEog&s=10" alt="Muhammad Ali Jinnah portrait">
                     <div class="jinnah-content">
                         <p class="text-[9px] font-semibold tracking-[.22em] text-gold">MUHAMMAD ALI JINNAH</p>
                         <p class="jinnah-quote mt-2">
@@ -623,8 +733,8 @@
 
                 <div class="grid gap-4">
                     <div class="overflow-hidden rounded-[22px] border border-gold/30 bg-pak-900">
-                        <img class="h-48 w-full object-cover object-top opacity-90"
-                             src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Muhammad_Ali_Jinnah.jpg"
+                        <img class="h-full w-full object-cover object-top opacity-90"
+                             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHtzdcxV6y71B1EDG8UVc86NGKxYL4yeajLk_Ijn9nVA&s"
                              alt="Muhammad Ali Jinnah">
                     </div>
 
@@ -650,7 +760,7 @@
     <section class="cream-section border-y border-gold/20 px-5 py-14">
         <div class="mx-auto max-w-3xl text-center">
 
-            <div class="section-kicker">✦ &nbsp; Celebrating Freedom &nbsp; ✦</div>
+            <div class="section-kicker"> Celebrating Freedom </div>
 
             <div class="mt-7 grid grid-cols-4 gap-2.5 sm:gap-5">
 
@@ -688,7 +798,7 @@
         <div class="mx-auto max-w-6xl">
 
             <div class="text-center">
-                <div class="section-kicker !text-gold">✦ &nbsp; Pakistan In Every View &nbsp; ✦</div>
+                <div class="section-kicker !text-gold"> Pakistan In Every View </div>
                 <h2 class="mt-3 font-display text-3xl font-bold text-white md:text-5xl">
                     Our Beautiful Pakistan
                 </h2>
@@ -701,7 +811,7 @@
             <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
 
                 <article class="region-card">
-                    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Badshahi_Mosque_Lahore_%2C_Pakistan.jpg" alt="Badshahi Mosque, Punjab">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJfcDYS_oRo3512ns00MRI2F9ctJg2b7MMSbYT1O9GtQ&s=10" alt="Badshahi Mosque, Punjab">
                     <div class="region-info">
                         <h3 class="region-name">Punjab</h3>
                         <p class="region-place">Badshahi Mosque · Lahore</p>
@@ -709,7 +819,7 @@
                 </article>
 
                 <article class="region-card">
-                    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Mohenjodaro.jpg" alt="Mohenjo-daro, Sindh">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXjWoKnyvkf7p_TaGujvoREjCGwQ5mRWspKTCtLlamLQ&s=10" alt="Mohenjo-daro, Sindh">
                     <div class="region-info">
                         <h3 class="region-name">Sindh</h3>
                         <p class="region-place">Mohenjo-daro · Larkana</p>
@@ -717,7 +827,7 @@
                 </article>
 
                 <article class="region-card">
-                    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Kumrat%2C_Pakistan.jpg" alt="Kumrat, Khyber Pakhtunkhwa">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZNxJjn8ZGKzi6o2ivWkGmbdJ6-7OJF7I7P4i9SnSRtw&s=10" alt="Kumrat, Khyber Pakhtunkhwa">
                     <div class="region-info">
                         <h3 class="region-name">Khyber Pakhtunkhwa</h3>
                         <p class="region-place">Kumrat Valley</p>
@@ -725,7 +835,7 @@
                 </article>
 
                 <article class="region-card">
-                    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Hingol_National_Park%2C_Balochistan%2C_Pakistan.jpg" alt="Hingol National Park, Balochistan">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR76oqnjKYm4vHkPDk4awmOpF3J6nlUvX7PUi4YnQTq9Q&s=10" alt="Hingol National Park, Balochistan">
                     <div class="region-info">
                         <h3 class="region-name">Balochistan</h3>
                         <p class="region-place">Hingol National Park</p>
@@ -733,7 +843,7 @@
                 </article>
 
                 <article class="region-card">
-                    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Hunza_%2CPakistan.jpg" alt="Hunza, Gilgit-Baltistan">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwNe9lWD-pEKE-ZYsHF9CoZ-VKr71iO51eqbm98W5pYoKH_bPGlp07EtGo&s=10" alt="Hunza, Gilgit-Baltistan">
                     <div class="region-info">
                         <h3 class="region-name">Gilgit-Baltistan</h3>
                         <p class="region-place">Hunza Valley</p>
@@ -754,34 +864,34 @@
         <div class="mx-auto max-w-6xl">
 
             <div class="text-center">
-                <div class="section-kicker">✦ &nbsp; Beautiful Memories &nbsp; ✦</div>
+                <div class="section-kicker"> Beautiful Memories </div>
                 <p class="mt-3 text-xs text-slate-500">A few frames from the land we call home.</p>
             </div>
 
             <div class="gallery-scroll mt-7">
 
                 <div class="memory">
-                    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Minar-e-Pakistan_and_Flag_of_Pakistan.jpg" alt="Minar-e-Pakistan">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSC7ZnVfihiBURuCPKYODb4JY6TcRFibw-Xad--iGiePw&s=10" alt="Minar-e-Pakistan">
                     <span>Minar-e-Pakistan</span>
                 </div>
 
                 <div class="memory">
-                    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Badshahi_Mosque_Lahore_%2C_Pakistan.jpg" alt="Badshahi Mosque">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSUiAaZSDhonKMe9El_kJ-b9SNWTfSvyfFhoybHY_fiBmYTrurwM-96WOe&s=10" alt="Badshahi Mosque">
                     <span>Lahore</span>
                 </div>
 
                 <div class="memory">
-                    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Hunza_valley_Pakistan_05.jpg" alt="Hunza Valley">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwNe9lWD-pEKE-ZYsHF9CoZ-VKr71iO51eqbm98W5pYoKH_bPGlp07EtGo&s=10" alt="Hunza Valley">
                     <span>Hunza Valley</span>
                 </div>
 
                 <div class="memory">
-                    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Hingol_National_Park%2C_Balochistan%2C_Pakistan.jpg" alt="Hingol National Park">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0wxRxoALDVG5Hrnd4batY_1ik17-Hw62pzmB7ozZ7WA&s=10" alt="Hingol National Park">
                     <span>Balochistan</span>
                 </div>
 
                 <div class="memory">
-                    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Mohenjodaro.jpg" alt="Mohenjo-daro">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPpe1zJeV_Khlja0gxit6S7egSfcA6Q4R3NeeP96Hoqg&s=10" alt="Mohenjo-daro">
                     <span>Sindh</span>
                 </div>
 
@@ -795,7 +905,7 @@
         <div class="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-2">
 
             <div class="text-center md:text-left">
-                <div class="section-kicker md:justify-start">✦ &nbsp; A Message of Freedom &nbsp; ✦</div>
+                <div class="section-kicker md:justify-start"> A Message of Freedom </div>
 
                 <p class="mt-5 font-script text-4xl leading-[1.35] text-pak-900">
                     To the land of the pure,<br>
@@ -833,7 +943,7 @@
     <section class="dark-section px-5 py-12">
         <div class="mx-auto max-w-2xl">
 
-            <div class="section-kicker !text-gold">✦ &nbsp; Pakistan — Dil Dil Pakistan &nbsp; ✦</div>
+            <div class="section-kicker !text-gold"> Pakistan — Dil Dil Pakistan </div>
 
             <div class="mt-6 flex items-center gap-3 rounded-2xl border border-gold/25 bg-pak-800/75 p-3 shadow-2xl">
 
@@ -861,7 +971,7 @@
     <section class="cream-section px-5 py-14">
         <div class="mx-auto max-w-3xl text-center">
 
-            <div class="section-kicker">✦ &nbsp; Share Our Love &nbsp; ✦</div>
+            <div class="section-kicker"> Share Our Love </div>
             <p class="mt-3 text-xs text-slate-500">Share this Independence Day wish with family and friends.</p>
 
             <div class="mt-7 flex justify-center gap-6">
@@ -910,18 +1020,18 @@
     <!-- FOOTER -->
     <footer class="bg-pak-950 px-5 py-8 text-center text-white">
         <a href="https://instagram.com/zaroinvite" target="_blank" class="font-display text-xl">
-            Zaro<span class="gold-text">Invite</span>
+            <img src="./logo.png" alt="Zaro Invite" class="h-52 mx-auto">
         </a>
 
-        <p class="mt-2 text-[9px] text-white/40">
+        <p class="mt-2 text-[14px] text-white/40">
             Made with ♥ for Pakistan Independence Day
         </p>
 
-        <p class="mt-1 text-[8px] text-white/25">
+        <p class="mt-1 text-[14px] text-white/25">
             © 2026 ZaroInvite. All Rights Reserved.
         </p>
 
-        <p class="source-note mx-auto mt-5 max-w-xl">
+        <p class="source-note mx-auto mt-5 max-w-xl text-[10px]">
             Photography used from Wikimedia Commons. Please review each linked
             file page for the photographer/author and license requirements before
             commercial deployment.
@@ -930,6 +1040,78 @@
 
 
 <script>
+    (() => {
+
+    // Right Click Disable
+    document.addEventListener("contextmenu", e => e.preventDefault());
+
+    // Keyboard Shortcuts Disable
+    document.addEventListener("keydown", e => {
+
+        if (
+            e.key === "F12" ||
+            (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key.toUpperCase())) ||
+            (e.ctrlKey && ["U"].includes(e.key.toUpperCase()))
+        ) {
+            e.preventDefault();
+            return false;
+        }
+
+    });
+
+    // Drag Disable
+    document.addEventListener("dragstart", e => e.preventDefault());
+    setInterval(() => {
+
+        const w = window.outerWidth - window.innerWidth > 160;
+        const h = window.outerHeight - window.innerHeight > 160;
+
+        if (w || h) {
+
+            if (!document.querySelector("#shield")) {
+
+                const x = document.createElement("div");
+
+                x.id = "shield";
+
+                x.style.cssText = `
+                    position:fixed;
+                    inset:0;
+                    background:#111;
+                    display:flex;
+                    justify-content:center;
+                    align-items:center;
+                    z-index:999999;
+                    font-size:40px;
+                    color:#fff;
+                    backdrop-filter:blur(20px);
+                `;
+
+                x.innerHTML = "Inspection Disabled";
+
+                document.body.appendChild(x);
+
+                document.body.style.filter = "blur(20px)";
+            }
+
+        }
+
+    }, 1000);
+
+    console.clear();
+
+    Object.defineProperty(window, "console", {
+        value: {
+            log() {},
+            warn() {},
+            error() {},
+            info() {},
+            clear() {}
+        }
+    });
+
+})();
+
     /* NAME PARAMS */
     function getNamesFromURL(){
         let fromName = "Hamza Sheikh";
