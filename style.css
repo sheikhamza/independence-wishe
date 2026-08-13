@@ -1,0 +1,739 @@
+:root {
+    --green: #063b25;
+    --dark-green: #032d1c;
+    --light: #f8f3e8;
+    --gold: #d8ad58;
+    --text: #183b2b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+    background: var(--light);
+    color: var(--text);
+    font-family: "Inter", sans-serif;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* ================================
+   HERO
+================================ */
+
+.hero-section {
+    background:
+        radial-gradient(circle at 50% 25%, rgba(27, 94, 59, .4), transparent 35%),
+        linear-gradient(180deg, #031c13 0%, #06351f 60%, #021b11 100%);
+}
+
+.hero-stars {
+    position: absolute;
+    inset: 0;
+    opacity: .7;
+    background-image:
+        radial-gradient(circle, #e7c76d 1px, transparent 1px),
+        radial-gradient(circle, #fff 1px, transparent 1px);
+    background-size: 75px 75px, 130px 130px;
+    background-position: 20px 20px, 50px 70px;
+}
+
+.hero-section::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 38%;
+    background:
+        linear-gradient(
+            to top,
+            rgba(0, 0, 0, .5),
+            transparent
+        );
+    pointer-events: none;
+}
+
+
+/* ================================
+   LOGO
+================================ */
+
+.logo-crown {
+    color: #d8ad58;
+    font-size: 22px;
+}
+
+
+/* ================================
+   FIREWORKS
+================================ */
+
+.firework {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #eac86d;
+    box-shadow:
+        0 -35px 0 #eac86d,
+        0 35px 0 #eac86d,
+        35px 0 0 #eac86d,
+        -35px 0 0 #eac86d,
+        25px 25px 0 #eac86d,
+        -25px -25px 0 #eac86d,
+        25px -25px 0 #eac86d,
+        -25px 25px 0 #eac86d;
+    opacity: .8;
+    animation: firework 2.5s infinite ease-in-out;
+}
+
+.firework-one {
+    top: 22%;
+    right: 24%;
+}
+
+.firework-two {
+    top: 29%;
+    right: 7%;
+    transform: scale(.6);
+}
+
+.firework-three {
+    top: 50%;
+    left: 12%;
+    transform: scale(.65);
+}
+
+@keyframes firework {
+    0%, 100% {
+        transform: scale(.7);
+        opacity: .4;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+
+/* ================================
+   FLAG
+================================ */
+
+.flag-container {
+    position: absolute;
+    left: 4%;
+    top: 27%;
+    width: 280px;
+    height: 240px;
+    transform: rotate(-3deg);
+}
+
+.flag-pole {
+    position: absolute;
+    left: 5px;
+    top: 0;
+    width: 5px;
+    height: 250px;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        #999,
+        #fff,
+        #999
+    );
+}
+
+.pakistan-flag {
+    position: absolute;
+    top: 4px;
+    left: 7px;
+    width: 225px;
+    height: 130px;
+    overflow: hidden;
+    background: #075d36;
+    box-shadow: 0 15px 35px rgba(0,0,0,.3);
+    transform-origin: left center;
+    animation: flagWave 2.5s ease-in-out infinite;
+}
+
+.flag-white {
+    width: 42px;
+    height: 100%;
+    background: #f4f1e7;
+}
+
+.crescent {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #f4f1e7;
+    left: 74px;
+    top: 28px;
+}
+
+.crescent::after {
+    content: "";
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #075d36;
+    left: 17px;
+    top: -8px;
+}
+
+.star {
+    position: absolute;
+    left: 140px;
+    top: 31px;
+    color: white;
+    font-size: 30px;
+}
+
+@keyframes flagWave {
+    0%, 100% {
+        transform: perspective(500px) rotateY(-8deg);
+    }
+
+    50% {
+        transform: perspective(500px) rotateY(8deg);
+    }
+}
+
+
+/* ================================
+   MINAR
+================================ */
+
+.minar {
+    position: absolute;
+    right: 7%;
+    bottom: 0;
+    width: 130px;
+    height: 390px;
+}
+
+.minar-body {
+    position: absolute;
+    bottom: 0;
+    left: 38px;
+    width: 55px;
+    height: 300px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #c5a86d 0px,
+            #f1dc9b 7px,
+            #a48650 11px
+        );
+    clip-path: polygon(
+        35% 0,
+        65% 0,
+        75% 5%,
+        70% 70%,
+        90% 100%,
+        10% 100%,
+        30% 70%,
+        25% 5%
+    );
+    opacity: .8;
+}
+
+.minar-top {
+    position: absolute;
+    width: 35px;
+    height: 65px;
+    left: 10px;
+    top: -53px;
+    border-radius: 50% 50% 0 0;
+    background: #d7b875;
+}
+
+.minar-balcony {
+    position: absolute;
+    left: -10px;
+    width: 75px;
+    height: 8px;
+    background: #b4965c;
+}
+
+.minar-balcony:nth-child(2) {
+    top: 70px;
+}
+
+.minar-balcony:nth-child(3) {
+    top: 135px;
+}
+
+.minar-balcony:nth-child(4) {
+    top: 200px;
+}
+
+.minar-light {
+    position: absolute;
+    left: 55px;
+    top: 10px;
+    width: 25px;
+    height: 25px;
+    background: #fff;
+    border-radius: 50%;
+    filter: blur(7px);
+    opacity: .8;
+}
+
+
+/* ================================
+   SECTIONS
+================================ */
+
+.section-label {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 600;
+    letter-spacing: .15em;
+    font-size: 15px;
+}
+
+.section-label.light {
+    color: white;
+}
+
+.gold-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 15px 0 22px;
+    color: #d3a951;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+    content: "";
+    width: 80px;
+    height: 1px;
+    background: #cda75c;
+    opacity: .7;
+}
+
+
+/* ================================
+   COUNTDOWN
+================================ */
+
+.count-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 110px;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #0a422a,
+            #052b1b
+        );
+
+    box-shadow:
+        0 15px 30px rgba(0,0,0,.12),
+        inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+.count-box strong {
+    color: #e0b768;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 46px;
+    line-height: 1;
+}
+
+.count-box span {
+    margin-top: 7px;
+    color: white;
+    font-size: 9px;
+    letter-spacing: .18em;
+}
+
+
+/* ================================
+   GALLERY
+================================ */
+
+.gallery {
+    display: flex;
+    gap: 15px;
+    overflow: hidden;
+    padding: 10px 55px;
+    scroll-behavior: smooth;
+}
+
+.gallery-card {
+    min-width: calc(20% - 12px);
+    height: 155px;
+    overflow: hidden;
+    border-radius: 13px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-arrow {
+    position: absolute;
+    z-index: 10;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    background: #0b432a;
+    color: white;
+
+    font-size: 27px;
+    line-height: 1;
+}
+
+.gallery-dot {
+    width: 8px;
+    height: 8px;
+    border: 1px solid #174f35;
+    border-radius: 50%;
+}
+
+.gallery-dot.active {
+    background: #0b5232;
+}
+
+
+/* ================================
+   MESSAGE
+================================ */
+
+.message-text {
+    margin-top: 20px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.45;
+
+    color: #3e3e38;
+}
+
+.message-text span {
+    color: #175534;
+    font-weight: 600;
+}
+
+
+/* Paint flag */
+
+.paint-flag {
+    position: relative;
+    width: 370px;
+    height: 230px;
+
+    transform: rotate(-7deg);
+
+    background:
+        linear-gradient(
+            150deg,
+            #075f38,
+            #0b633b 50%,
+            #07462c
+        );
+
+    clip-path: polygon(
+        5% 20%,
+        94% 0,
+        100% 75%,
+        8% 100%,
+        0 60%
+    );
+
+    opacity: .9;
+}
+
+.paint-crescent {
+    position: absolute;
+    left: 105px;
+    top: 60px;
+
+    width: 100px;
+    height: 100px;
+
+    border-radius: 50%;
+    background: white;
+}
+
+.paint-crescent::after {
+    content: "";
+    position: absolute;
+
+    width: 91px;
+    height: 91px;
+
+    left: 27px;
+    top: -12px;
+
+    border-radius: 50%;
+
+    background: #0a5534;
+}
+
+.paint-star {
+    position: absolute;
+    left: 210px;
+    top: 65px;
+
+    color: white;
+    font-size: 42px;
+}
+
+
+/* ================================
+   MUSIC
+================================ */
+
+.music-toggle {
+    transition: .3s ease;
+}
+
+.music-toggle:hover {
+    transform: translateY(-2px);
+}
+
+.music-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    border: 1px solid #d5b66c;
+    border-radius: 50%;
+}
+
+.music-player {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 16px 20px;
+
+    border: 1px solid rgba(215,180,100,.18);
+    border-radius: 12px;
+
+    background: rgba(0,0,0,.15);
+
+    color: white;
+}
+
+.music-thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    border-radius: 8px;
+
+    background: #174e35;
+    font-size: 27px;
+}
+
+.play-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    background: #67a84e;
+}
+
+
+/* ================================
+   SHARE
+================================ */
+
+.share-btn {
+    display: flex;
+    width: 62px;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+
+    color: #163d2b;
+}
+
+.share-btn span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    background: #0b432a;
+    color: white;
+
+    font-size: 19px;
+    font-weight: 600;
+
+    transition: .3s ease;
+}
+
+.share-btn:hover span {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.15);
+}
+
+.share-btn small {
+    font-size: 9px;
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 768px) {
+
+    .music-toggle {
+        top: 15px;
+        right: 15px;
+        padding: 7px 11px;
+    }
+
+    .flag-container {
+        left: -5px;
+        top: 28%;
+        transform: scale(.7) rotate(-3deg);
+        transform-origin: left center;
+    }
+
+    .minar {
+        right: -25px;
+        transform: scale(.65);
+        transform-origin: bottom right;
+    }
+
+    .hero-section h1 {
+        font-size: 46px;
+        max-width: 100%;
+    }
+
+    .hero-section h2 {
+        font-size: 28px;
+    }
+
+    .gallery {
+        overflow-x: auto;
+        padding: 10px 30px;
+        scrollbar-width: none;
+    }
+
+    .gallery::-webkit-scrollbar {
+        display: none;
+    }
+
+    .gallery-card {
+        min-width: 72%;
+        height: 210px;
+    }
+
+    .gallery-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 22px;
+    }
+
+    .paint-flag {
+        width: 300px;
+        height: 190px;
+    }
+
+    .message-text {
+        font-size: 20px;
+    }
+
+    .music-player {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .music-thumb {
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+    }
+
+    footer button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .hero-section h1 {
+        font-size: 39px;
+    }
+
+    .flag-container {
+        transform: scale(.55) rotate(-3deg);
+        top: 25%;
+    }
+
+    .minar {
+        transform: scale(.48);
+        right: -35px;
+    }
+
+    .count-box {
+        min-height: 95px;
+    }
+
+    .count-box strong {
+        font-size: 38px;
+    }
+
+}
